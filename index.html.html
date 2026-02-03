@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walentynki ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.container {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  padding: 24px;
+  border-radius: 24px;
+  width: 92%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.heart { font-size: 64px; }
+h1 { margin: 16px 0 24px; }
+
+.buttons {
+  position: relative;
+  height: 120px;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+#yes { background: white; color: #ff4d6d; }
+#no {
+  background: #ff1e56;
+  color: white;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 60px;
+}
+
+.tiles {
+  display: none;
+  margin-top: 20px;
+  gap: 14px;
+}
+
+.tiles.show {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tile {
+  background: white;
+  color: #ff4d6d;
+  border-radius: 18px;
+  padding: 10px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tile:hover { transform: scale(1.05); }
+
+.tile img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+
+.thankyou {
+  display: none;
+  margin-top: 24px;
+  font-size: 1.6rem;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="heart">❤️</div>
+  <h1>Czy zostaniesz moją walentynką?</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yes">Tak</button>
+    <button id="no">Nie</button>
+  </div>
+
+  <div class="tiles" id="tiles">
+    <div class="tile" onclick="choose('Romantyczny wieczór w restauracji')">
+      <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1" alt="">
+      Romantyczny wieczór w restauracji
+    </div>
+
+    <div class="tile" onclick="choose('Wspólna przejażdżka')">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="">
+      Wspólna przejażdżka
+    </div>
+
+<div class="tile" onclick="choose('Gokarty')">
+  <img src="https://cdn.pixabay.com/photo/2016/03/17/19/44/go-kart-1263686_1280.jpg" alt="">
+  Gokarty
+</div>
+
+
+    <div class="tile" onclick="choose('Wyjście do kina')">
+      <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0" alt="">
+      Wyjście do kina
+    </div>
+  </div>
+
+  <div class="thankyou" id="thanks">dziękuję :3 💖</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", move);
+noBtn.addEventListener("touchstart", e => { e.preventDefault(); move(); });
+
+function move() {
+  noBtn.style.left = Math.random()*200 + "px";
+  noBtn.style.top = Math.random()*80 + "px";
+}
+
+document.getElementById("yes").onclick = () => {
+  document.getElementById("buttons").style.display = "none";
+  document.getElementById("tiles").classList.add("show");
+};
+
+function choose(option) {
+  localStorage.setItem("walentynki_wybor", option);
+  alert("Wybrano: " + option);
+  document.getElementById("tiles").style.display = "none";
+  document.getElementById("thanks").style.display = "block";
+}
+</script>
+</body>
+</html>
